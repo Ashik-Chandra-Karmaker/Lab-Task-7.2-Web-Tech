@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form 8 - Combined Validation</title>
+<script>
+function validateForm() {
+  let errors = [];
+
+  let name = document.getElementById("fullname").value.trim();
+  if (name === "" || !isNaN(name.charAt(0))) errors.push("Invalid name");
+  else if (name.split(" ").filter(w => w.length > 0).length < 2) errors.push("Name must have two words");
+
+  let email = document.getElementById("email").value.trim();
+  if (email === "" || !email.includes("@") || !email.includes(".")) errors.push("Invalid email");
+
+  let dob = document.getElementById("dob").value.trim();
+  let parts = dob.split("-");
+  if (parts.length === 3) {
+    let d = Number(parts[0]), m = Number(parts[1]), y = Number(parts[2]);
+    if (d < 1 || d > 31 || m < 1 || m > 12 || y < 1900 || y > 2016) errors.push("Invalid date range");
+  } else errors.push("Invalid date format");
+
+  let idNum = Number(document.getElementById("userid").value);
+  if (!Number.isInteger(idNum) || idNum <= 0) errors.push("User ID must be positive integer");
+
+  if (document.getElementById("picture").value === "") errors.push("Picture required");
+
+  document.getElementById("error").innerText = errors.join(", ");
+  return errors.length === 0;
+}
+</script>
+</head>
+<body>
+<h3>Form 8: Combined Validation</h3>
+<form onsubmit="return validateForm()">
+  Full Name: <input type="text" id="fullname"><br>
+  Email: <input type="text" id="email"><br>
+  DOB (dd-mm-yyyy): <input type="text" id="dob"><br>
+  User ID: <input type="text" id="userid"><br>
+  Picture: <input type="file" id="picture"><br>
+  <span id="error" style="color:red"></span><br>
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>

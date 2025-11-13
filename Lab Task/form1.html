@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form 1 - Name Validation (No RegEx)</title>
+<script>
+function validateForm() {
+  let name = document.getElementById("fullname").value.trim();
+  let msg = "";
+
+  if (name === "") msg = "Name cannot be empty";
+  else if (!isNaN(name.charAt(0))) msg = "Name must start with a letter";
+  else {
+    let words = name.split(" ").filter(w => w.length > 0);
+    if (words.length < 2) msg = "Must contain at least two words";
+    else {
+      for (let ch of name) {
+        if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z') || ch === '.' || ch === '-' || ch === ' ')) {
+          msg = "Invalid character found: " + ch;
+          break;
+        }
+      }
+    }
+  }
+
+  document.getElementById("error").innerText = msg;
+  return msg === "";
+}
+</script>
+</head>
+<body>
+<h3>Form 1: Name Validation</h3>
+<form onsubmit="return validateForm()">
+  Full Name: <input type="text" id="fullname"><br>
+  <span id="error" style="color:red"></span><br>
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>

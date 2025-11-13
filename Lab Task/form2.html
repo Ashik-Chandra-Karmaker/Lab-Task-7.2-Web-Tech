@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form 2 - Email Validation (No RegEx)</title>
+<script>
+function validateForm() {
+  let email = document.getElementById("email").value.trim();
+  let msg = "";
+
+  if (email === "") msg = "Email cannot be empty";
+  else if (!email.includes("@") || !email.includes(".")) msg = "Invalid email format";
+  else {
+    let atPos = email.indexOf("@");
+    let dotPos = email.lastIndexOf(".");
+    if (atPos < 1 || dotPos < atPos + 2 || dotPos >= email.length - 1)
+      msg = "Invalid email structure";
+  }
+
+  document.getElementById("error").innerText = msg;
+  return msg === "";
+}
+</script>
+</head>
+<body>
+<h3>Form 2: Email Validation</h3>
+<form onsubmit="return validateForm()">
+  Email: <input type="text" id="email"><br>
+  <span id="error" style="color:red"></span><br>
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>

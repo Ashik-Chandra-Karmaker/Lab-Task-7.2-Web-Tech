@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form 3 - Checkbox Validation</title>
+<script>
+function validateForm() {
+  let boxes = document.querySelectorAll("input[type=checkbox]");
+  let selected = false;
+  for (let box of boxes) {
+    if (box.checked) { selected = true; break; }
+  }
+  document.getElementById("error").innerText = selected ? "" : "Select at least one option";
+  return selected;
+}
+</script>
+</head>
+<body>
+<h3>Form 3: Checkbox Validation</h3>
+<form onsubmit="return validateForm()">
+  <input type="checkbox"> Option 1<br>
+  <input type="checkbox"> Option 2<br>
+  <input type="checkbox"> Option 3<br>
+  <span id="error" style="color:red"></span><br>
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>

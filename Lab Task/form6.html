@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form 6 - Dropdown Validation</title>
+<script>
+function validateForm() {
+  let value = document.getElementById("city").value;
+  let msg = value === "" ? "Please select a city" : "";
+  document.getElementById("error").innerText = msg;
+  return msg === "";
+}
+</script>
+</head>
+<body>
+<h3>Form 6: Dropdown Validation</h3>
+<form onsubmit="return validateForm()">
+  City:
+  <select id="city">
+    <option value="">--Select--</option>
+    <option>Dhaka</option>
+    <option>Rajshahi</option>
+    <option>Khulna</option>
+  </select><br>
+  <span id="error" style="color:red"></span><br>
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>

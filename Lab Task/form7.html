@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form 7 - User ID and Picture</title>
+<script>
+function validateForm() {
+  let id = document.getElementById("userid").value.trim();
+  let pic = document.getElementById("picture").value;
+  let msg = "";
+
+  let num = Number(id);
+  if (id === "") msg = "User ID cannot be empty";
+  else if (Number.isNaN(num)) msg = "User ID must be a number";
+  else if (num <= 0) msg = "User ID must be positive";
+  else if (!Number.isInteger(num)) msg = "User ID must be an integer";
+  else if (pic === "") msg = "Please upload a picture";
+
+  document.getElementById("error").innerText = msg;
+  return msg === "";
+}
+</script>
+</head>
+<body>
+<h3>Form 7: User ID and Picture</h3>
+<form onsubmit="return validateForm()">
+  User ID: <input type="text" id="userid"><br>
+  Picture: <input type="file" id="picture"><br>
+  <span id="error" style="color:red"></span><br>
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>

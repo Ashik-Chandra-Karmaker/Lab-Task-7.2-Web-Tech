@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form 5 - Radio Button Validation</title>
+<script>
+function validateForm() {
+  let radios = document.getElementsByName("gender");
+  let selected = false;
+  for (let r of radios) {
+    if (r.checked) { selected = true; break; }
+  }
+  document.getElementById("error").innerText = selected ? "" : "Select one option";
+  return selected;
+}
+</script>
+</head>
+<body>
+<h3>Form 5: Radio Button Validation</h3>
+<form onsubmit="return validateForm()">
+  <input type="radio" name="gender"> Male<br>
+  <input type="radio" name="gender"> Female<br>
+  <span id="error" style="color:red"></span><br>
+  <button type="submit">Submit</button>
+</form>
+</body>
+</html>
